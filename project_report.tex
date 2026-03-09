@@ -22,7 +22,11 @@
       \parbox[c][3in][c]{0.9\textwidth}{
         \centering
         \textbf{#1}\\[0.5em]
-        #2
+        \IfFileExists{#2}{%
+          \includegraphics[width=0.88\textwidth,height=2.3in,keepaspectratio]{#2}%
+        }{%
+          Upload \texttt{#2} to show this screenshot.
+        }
       }
     }
   \end{center}
@@ -78,7 +82,7 @@ The Orchestrator was also responsible for keeping the scope under control. The r
 
 Another leadership task of the Orchestrator was validation. After each major step, the app was checked again against the main use cases: categories must appear, a category must open, and a selected video must resolve and play. This is important because a project like this can appear complete while still failing at the integration points.
 
-\screenshotbox{Screenshot Placeholder 1}{Insert the main categories screen here. A good screenshot for this page is the grid of Minecraft creators after the category data loads successfully.}
+\screenshotbox{Main Categories Screen}{categories-page.png}
 
 \newpage
 
@@ -91,7 +95,7 @@ Third, I managed code context by separating responsibilities. Routing stayed in 
 
 The result was a consistent working context: I always knew which part of the problem belonged to structure, data shape, network access, or user interface behavior.
 
-\screenshotbox{Screenshot Placeholder 2}{Insert the category detail page here. A good screenshot for this page is one selected creator with the five video cards visible.}
+\screenshotbox{Category Detail Page}{category-detail-page.png}
 
 \newpage
 
@@ -104,8 +108,8 @@ There was also a stream timeout problem. The upstream service sometimes needed l
 
 Overall, the final version of the project meets the requested workflow. The categories load correctly, the category detail page opens correctly, the selected video resolves through the provided server, and the player receives a valid media URL. The app was validated in both the development server and the built preview.
 
-\screenshotbox{Screenshot Placeholder 3}{Insert the player page here. A good screenshot for this page is the video player after the stream URL has loaded.}
+\screenshotbox{Player Page}{player-page.png}
 
-\screenshotbox{Screenshot Placeholder 4}{Optional final screenshot. You can use this space for the console logs, the retry state, or a validation screenshot that shows the final working flow.}
+\screenshotbox{Final Validation Screenshot}{final-validation.png}
 
 \end{document}

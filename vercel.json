@@ -1,0 +1,16 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/categories",
+      "destination": "https://d37oz74k5exkdg.cloudfront.net/minecraft_videos.json"
+    },
+    {
+      "source": "/api/youtube/(.*)",
+      "destination": "http://16.170.165.189:8001/api/youtube/$1"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}

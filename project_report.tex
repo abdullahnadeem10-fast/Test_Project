@@ -1,0 +1,111 @@
+\documentclass[12pt]{article}
+
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{array}
+\usepackage{titlesec}
+\usepackage{setspace}
+\usepackage{hyperref}
+
+\setstretch{1.1}
+\setlength{\parskip}{0.6em}
+\setlength{\parindent}{0pt}
+\titleformat{\section}{\large\bfseries}{}{0pt}{}
+
+\newcommand{\screenshotbox}[2]{
+  \begin{center}
+    \fbox{%
+      \parbox[c][3in][c]{0.9\textwidth}{
+        \centering
+        \textbf{#1}\\[0.5em]
+        #2
+      }
+    }
+  \end{center}
+}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE Minecraft Video Hub Project Report}\\[0.6em]
+  {\large Simple Implementation Report for Overleaf Submission}\\[1.2em]
+  Abdullah\\
+  \today
+\end{center}
+
+\section*{Project Approach}
+This project was approached as a small but complete content browsing application with three core goals: load category data, let the user move between pages clearly, and play videos through the provided stream API. The work started from the requirements rather than from the interface. That made it easier to keep the app simple, functional, and focused on the requested flow: categories, videos inside a category, and a player page.
+
+The Orchestrator acted as the lead of the project. Its role was to break the work into phases, control the direction of the implementation, and decide the order of validation. The Orchestrator first planned the architecture, then delegated focused work for setup, routing, API integration, page creation, error handling, and browser debugging. This made the implementation more organized because each step had a clear goal and each later change was checked against the original requirements.
+
+The data model stayed intentionally flat. A category contains a title, a thumbnail, and a list of videos. Each video contains the YouTube URL, thumbnail, and the stream URL obtained at runtime. The entity relationship diagram below summarizes this structure.
+
+\begin{center}
+\begin{tikzpicture}[node distance=3.4cm, every node/.style={font=\small}]
+  \node[draw, rounded corners, minimum width=5.2cm, minimum height=3.2cm, align=left] (category) {
+    \textbf{Category}\\
+    \rule{4.4cm}{0.4pt}\\
+    categoryId\\
+    title\\
+    thumbnail\\
+  };
+
+  \node[draw, rounded corners, minimum width=6cm, minimum height=4.2cm, align=left, right of=category] (video) {
+    \textbf{Video}\\
+    \rule{5.2cm}{0.4pt}\\
+    videoId\\
+    categoryId\\
+    title\\
+    youtubeUrl\\
+    thumbnail\\
+    streamUrl
+  };
+
+  \draw[-latex, thick] (category) -- node[above]{1 to many} (video);
+\end{tikzpicture}
+\end{center}
+
+\newpage
+
+\section*{Planning and Project Leadership}
+The project followed a staged workflow. First, the Orchestrator translated the assignment into a practical plan: initialize the React and Vite application, build the router, create the category and detail pages, connect the two external endpoints, and then verify the full user journey in the browser. This kept the project moving in a controlled way instead of mixing design, logic, and debugging at the same time.
+
+The Orchestrator was also responsible for keeping the scope under control. The requirement did not ask for a heavy design system, so the implementation stayed minimal. The app uses clean cards, a responsive grid, straightforward navigation, and simple loading and error states. That decision reduced unnecessary complexity and left more time for functional correctness.
+
+Another leadership task of the Orchestrator was validation. After each major step, the app was checked again against the main use cases: categories must appear, a category must open, and a selected video must resolve and play. This is important because a project like this can appear complete while still failing at the integration points.
+
+\screenshotbox{Screenshot Placeholder 1}{Insert the main categories screen here. A good screenshot for this page is the grid of Minecraft creators after the category data loads successfully.}
+
+\newpage
+
+\section*{How Context Was Managed}
+Context management was important throughout the project because the work involved external JSON data, a stream generation API, browser behavior, and the structure of the local repository. I managed context in four practical ways.
+
+First, I kept the requirements visible as a checklist: category grid, detail page, player page, remote JSON data, and video playback through the provided server. This prevented feature drift. Second, I inspected the real data shape early, because the JSON format is part of the project context. That helped confirm that the top-level data used a \texttt{channels} array and that the field names coming from the remote file were not the same as the names the UI initially expected.
+
+Third, I managed code context by separating responsibilities. Routing stayed in the main application file, the API logic stayed in a dedicated service module, and each screen handled only its own rendering and state. This reduced confusion while debugging. Fourth, I managed runtime context by reproducing errors directly in the browser instead of assuming the cause from the UI alone. The browser console, request failures, and page snapshots provided the information needed to move from symptoms to root cause.
+
+The result was a consistent working context: I always knew which part of the problem belonged to structure, data shape, network access, or user interface behavior.
+
+\screenshotbox{Screenshot Placeholder 2}{Insert the category detail page here. A good screenshot for this page is one selected creator with the five video cards visible.}
+
+\newpage
+
+\section*{Error Handling and Final Outcome}
+Error management was one of the most important parts of the project. The first visible problem was that categories did not load. Instead of treating that as a generic network failure, I added logging and reproduced the error in the browser. That showed the real issue: the browser was blocking the remote requests because of CORS. The fix was to proxy the external endpoints through same-origin local paths in Vite, which allowed the app to fetch the data and stream URLs without browser-side CORS rejection.
+
+After that, a second error appeared: the remote JSON used fields such as \texttt{channelTitle}, \texttt{channelThumbnail}, \texttt{videoUrl}, and \texttt{videoThumbnail}, while the interface expected normalized fields like \texttt{title}, \texttt{thumbnail}, and \texttt{url}. I handled this by normalizing the payload in the API layer before passing it into the UI. This kept the components simple and made the data contract inside the app predictable.
+
+There was also a stream timeout problem. The upstream service sometimes needed longer than the original client timeout, so the timeout was increased and tested again. In addition, the pages were given clearer loading states, retry buttons, and friendly messages for invalid or missing data. These choices improved both debugging and user experience.
+
+Overall, the final version of the project meets the requested workflow. The categories load correctly, the category detail page opens correctly, the selected video resolves through the provided server, and the player receives a valid media URL. The app was validated in both the development server and the built preview.
+
+\screenshotbox{Screenshot Placeholder 3}{Insert the player page here. A good screenshot for this page is the video player after the stream URL has loaded.}
+
+\screenshotbox{Screenshot Placeholder 4}{Optional final screenshot. You can use this space for the console logs, the retry state, or a validation screenshot that shows the final working flow.}
+
+\end{document}

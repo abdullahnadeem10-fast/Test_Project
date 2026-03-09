@@ -4,14 +4,34 @@
   padding: 0;
 }
 
+:root {
+  --bg-base: #f2f5fb;
+  --bg-accent: #dbeafe;
+  --surface: #ffffff;
+  --surface-muted: #f8fafc;
+  --border: #dbe3ef;
+  --text-main: #0f172a;
+  --text-muted: #475569;
+  --brand: #1d4ed8;
+  --brand-hover: #1e40af;
+  --danger: #b91c1c;
+  --danger-bg: #fef2f2;
+  --danger-border: #fecaca;
+  --shadow-soft: 0 12px 32px rgba(15, 23, 42, 0.08);
+  --shadow-hover: 0 20px 38px rgba(15, 23, 42, 0.15);
+}
+
 html {
   scroll-behavior: smooth;
 }
 
 body {
   min-height: 100vh;
-  background-color: #f5f6f8;
-  color: #1f2937;
+  background:
+    radial-gradient(circle at 8% 12%, rgba(59, 130, 246, 0.16) 0, rgba(59, 130, 246, 0) 36%),
+    radial-gradient(circle at 92% 8%, rgba(30, 64, 175, 0.13) 0, rgba(30, 64, 175, 0) 34%),
+    linear-gradient(180deg, var(--bg-base) 0%, var(--bg-accent) 100%);
+  color: var(--text-main);
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
@@ -37,4 +57,117 @@ input,
 textarea,
 select {
   font: inherit;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.route-fade-in {
+  animation: routeFade 280ms ease-out;
+}
+
+.loader {
+  min-height: 55vh;
+  display: grid;
+  place-items: center;
+  gap: 0.7rem;
+}
+
+.loader__spinner {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 5px solid rgba(148, 163, 184, 0.3);
+  border-top-color: var(--brand);
+  animation: spin 0.85s linear infinite;
+  box-shadow: 0 0 0 10px rgba(30, 64, 175, 0.05);
+}
+
+.loader__label {
+  color: var(--text-muted);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.loader__dot {
+  animation: dotBlink 1s ease-in-out infinite;
+}
+
+.loader__dot--delay-1 {
+  animation-delay: 120ms;
+}
+
+.loader__dot--delay-2 {
+  animation-delay: 240ms;
+}
+
+.status-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: var(--shadow-soft);
+  padding: 1.2rem;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.status-card__title {
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+  color: var(--text-main);
+}
+
+.status-card__message {
+  color: var(--text-muted);
+}
+
+.status-card__message-error {
+  color: var(--danger);
+}
+
+.status-card__action {
+  width: fit-content;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.55rem 1rem;
+  background: var(--brand);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.18s ease, background-color 0.18s ease;
+}
+
+.status-card__action:hover {
+  background: var(--brand-hover);
+  transform: translateY(-1px);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes routeFade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes dotBlink {
+  0%,
+  70%,
+  100% {
+    opacity: 0.2;
+  }
+
+  35% {
+    opacity: 1;
+  }
 }
